@@ -1,0 +1,110 @@
+@if (loading()) {
+  <main class="app-shell"><div class="loading-card">Завантажуємо розклад…</div></main>
+} @else if (path() === '/editor') {
+  <main class="app-shell">
+    <header class="topbar">
+      <a class="brand" routerLink="/"><span class="brand-mark">f</span><span>forma<span class="brand-dot">.</span></span></a>
+      <nav><a routerLink="/">До розкладу</a></nav>
+      <span class="profile-chip">Демо редактор</span>
+    </header>
+    @if (demoRole() !== 'editor') {
+      <div class="access-denied"><h2>Редактор недоступний</h2><p>Переглядач не може відкрити редактор за прямим URL. Обери демо роль «Редактор» для навчальної перевірки.</p></div>
+    } @else {
+      @defer {
+        <app-resource-editor [categories]="categories()" (changed)="refreshAfterMutation()" (back)="navigateTo('/')" (dirtyChange)="editorDirty.set($event)"></app-resource-editor>
+      } @placeholder {
+        <div class="loading-card">Підготували редактор окремим модулем.</div>
+      } @loading {
+        <div class="loading-card">Завантажуємо редактор…</div>
+      }
+    }
+  </main>
+} @else if (detailLoading()) {
+  <main class="app-shell"><div class="loading-card">Завантажуємо заняття…</div></main>
+} @else if (detail(); as resource) {
+  <main class="app-shell">
+    <header class="topbar"><a class="brand" routerLink="/"><span class="brand-mark">f</span><span>forma<span class="brand-dot">.</span></span></a><nav><a routerLink="/">До розкладу</a></nav><span class="profile-chip">Деталі заняття</span></header>
+    <section class="detail-panel">
+      <p class="eyebrow"><span class="eyebrow-line"></span>{{ categoryName(resource.categoryId) }}</p>
+      <h1>{{ resource.title }}</h1><p>{{ resource.description }}</p>
+      <div class="detail-grid"><span>Початок <b>{{ formatTime(resource.details.startsAt) }}</b></span><span>Тривалість <b>{{ resource.details.durationMinutes }} хв</b></span><span>Вільні місця <b>{{ resource.available }}</b></span><span>Ціна <b>{{ formatMoney(resource.priceMinor) }}</b></span><span>Версія <b>{{ resource.version }}</b></span></div>
+      <button class="search-button" type="button" (click)="navigateTo('/')">Повернутися до розкладу</button>
+    </section>
+  </main>
+} @else if (notFound()) {
+  <main class="app-shell"><div class="access-denied"><h2>Сторінку не знайдено</h2><p>Перевір адресу або повернись до розкладу.</p><button class="search-button" type="button" (click)="navigateTo('/')">До розкладу</button></div></main>
+} @else if (path() !== '/') {
+  <main class="app-shell"><div class="access-denied"><h2>Сторінку не знайдено</h2><p>Ця адреса не відповідає жодному заняттю.</p><button class="search-button" type="button" (click)="navigateTo('/')">До розкладу</button></div></main>
+} @else {
+  <main class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#home"><span class="brand-mark">f</span><span>forma<span class="brand-dot">.</span></span></a>
+      <nav aria-label="Головна навігація"><a class="nav-active" href="#schedule">Розклад</a><a href="#my-bookings">Мої записи</a></nav>
+      <div class="top-actions"><label class="role-control">Демо роль<select [ngModel]="demoRole()" (ngModelChange)="roleChanged($event)"><option value="viewer">Переглядач</option><option value="editor">Редактор</option></select></label>@if (demoRole() === 'editor') { <button class="editor-link" type="button" (click)="navigateTo('/editor')">Керування</button> }</div>
+    </header>
+
+    <section class="hero" id="home">
+      <div class="hero-copy"><p class="eyebrow"><span class="eyebrow-line"></span> РУХАЙСЯ У СВОЄМУ РИТМІ</p><h1>Час для себе.<br><em>Час для руху.</em></h1><p class="hero-description">Обирай тренування, знаходь свій баланс і записуйся на заняття в кілька кліків.</p><a class="hero-link" href="#schedule">Обрати заняття <span>↓</span></a></div>
+      <div class="hero-art" aria-label="Фітнес студія Forma"><div class="art-orbit orbit-one"></div><div class="art-orbit orbit-two"></div><div class="art-disc"><span>MOVE<br>WITH<br><b>INTENTION</b></span></div><span class="art-spark">✳</span><span class="art-note">Твій простір<br>для сили й спокою</span></div>
+      <span class="hero-index">01 <i></i> 03</span>
+    </section>
+
+    <section class="stats-strip" aria-label="Статистика студії">
+      <div><strong>{{ summary()?.activeResourceCount ?? '—' }}</strong><span>занять у розкладі</span></div><div><strong>{{ summary()?.availableUnits ?? '—' }}</strong><span>вільних місць</span></div><div><strong>{{ summary()?.activeRequestCount ?? '—' }}</strong><span>активних записів</span></div><p>Твій наступний крок<br><b>починається тут.</b></p>
+    </section>
+
+    <section class="schedule-section" id="schedule">
+      <div class="section-heading"><div><p class="eyebrow"><span class="eyebrow-line"></span> ЗНАЙДИ СВОЄ</p><h2>Розклад занять</h2></div><p>Маленький крок сьогодні —<br>велика звичка завтра.</p></div>
+
+      <form class="filters" (ngSubmit)="search()">
+        <label class="filter-control"><span>Вид тренування</span><select name="categoryId" [(ngModel)]="categoryId"><option value="">Оберіть напрям</option>@for (category of categories(); track category.id) { <option [value]="category.id">{{ category.name }}</option> }</select></label>
+        <label class="filter-control"><span>Дата заняття</span><input name="date" type="date" [(ngModel)]="date"></label>
+        <label class="filter-control"><span>Кількість учасників N</span><input name="participantCount" type="number" min="1" max="10000" [(ngModel)]="participantCount"></label>
+        <label class="filter-control"><span>Пошук за назвою</span><input name="q" type="search" maxlength="120" [(ngModel)]="searchText" placeholder="Наприклад, йога"></label>
+        <label class="filter-control"><span>Ціна від, грн</span><input name="minPrice" type="number" min="0" step="0.01" [(ngModel)]="minPrice"></label>
+        <label class="filter-control"><span>Ціна до, грн</span><input name="maxPrice" type="number" min="0" step="0.01" [(ngModel)]="maxPrice"></label>
+        <label class="filter-control"><span>Тривалість</span><select name="duration" [(ngModel)]="durationFilter"><option value="">Будь-яка</option><option value="15">15 хв</option><option value="30">30 хв</option><option value="45">45 хв</option><option value="60">60 хв</option><option value="90">90 хв</option><option value="180">180 хв</option></select></label>
+        <label class="filter-control"><span>Сортування</span><select name="sort" [(ngModel)]="sort"><option value="dateAsc">За часом</option><option value="title">За назвою</option><option value="priceAsc">Ціна: зростання</option><option value="priceDesc">Ціна: спадання</option></select></label>
+        <button class="search-button" type="submit">{{ searching() ? 'Оновити пошук' : 'Знайти заняття' }} <span>↗</span></button>
+      </form>
+
+      <details class="api-demo-controls"><summary>Перевірка затримки, помилок та повтору</summary><label><span>Затримка GET, мс</span><input type="number" min="0" max="3000" step="100" [(ngModel)]="delayMs"></label><label><input type="checkbox" [(ngModel)]="failDemo"> Попросити API повернути 500</label><button type="button" [disabled]="busyId() || !hasPreviousBooking()" (click)="replayBooking()">Повторити запис тим самим ключем</button><button type="button" [disabled]="busyId() || !hasPreviousBooking()" (click)="replayBooking(true)">Інший payload із цим ключем</button></details>
+
+      <div class="rules-note"><strong>Дані заняття</strong><span><code>startsAt</code>: ISO 8601 із часовим поясом, наприклад <code>2026-12-01T09:00:00+02:00</code>; без зони або з датою 30 лютого — помилка.</span><span><code>durationMinutes</code>: ціле число від <b>15</b> до <b>180</b>; 15 і 180 допустимі, 14 та 181 — ні.</span></div>
+      <div class="results-caption"><span>{{ formatDate(date) }}</span><span>{{ totalResources() }} занять · сторінка {{ page() }} із {{ pageCount() }}</span></div>
+      @if (error()) { <div class="message message-error" role="alert">{{ error() }}</div> }
+      @if (notice()) { <div class="message message-success" role="status">{{ notice() }}</div> }
+
+      @if (resources().length === 0 && error()) {
+        <div class="empty-state"><h3>Не вдалося завантажити заняття</h3><p>Перевір API та повтори пошук.</p></div>
+      } @else if (resources().length === 0) {
+        <div class="empty-state"><span>◌</span><h3>Поки немає занять</h3><p>Спробуй змінити дату або фільтри.</p></div>
+      } @else {
+        <div class="class-grid">
+          @for (resource of resources(); track resource.id; let index = $index) {
+            <article class="class-card" [class.card-tone-1]="index % 3 === 1" [class.card-tone-2]="index % 3 === 2">
+              <div class="class-card-top"><span class="class-category">{{ categoryName(resource.categoryId) }}</span><span class="availability"><i></i>{{ resource.available }} вільних місць</span></div>
+              <div class="class-time">{{ formatTime(resource.details.startsAt) }}</div>
+              <h3><a class="resource-link" [routerLink]="['/resources', resource.id]">{{ resource.title }}</a></h3>
+              <p class="class-description">{{ resource.description || 'Тренування для сили, енергії та гарного самопочуття.' }}</p>
+              <div class="class-meta"><span>◷ {{ resource.details.durationMinutes }} хв</span><span>{{ formatMoney(resource.priceMinor) }}</span></div>
+              <button class="book-button" type="button" [disabled]="!isWholeQuantity() || resource.available < participantQuantity() || busyId() === resource.id" (click)="book(resource)">{{ busyId() === resource.id ? 'Записуємо…' : resource.available < participantQuantity() ? 'Недостатньо місць' : 'Записати ' + participantCount }}@if (resource.available >= participantQuantity() && isWholeQuantity() && busyId() !== resource.id) { <span>↗</span> }</button>
+            </article>
+          }
+        </div>
+      }
+      @if (totalResources() > 6) { <div class="pagination"><button type="button" [disabled]="page() <= 1 || searching()" (click)="changePage(page() - 1)">← Назад</button><span>{{ page() }} / {{ pageCount() }}</span><button type="button" [disabled]="page() >= pageCount() || searching()" (click)="changePage(page() + 1)">Далі →</button></div> }
+      @if (unavailableResources().length > 0) {
+        <div class="unavailable-list"><h3>Заняттям не вистачає місць для {{ participantCount }} учасників</h3><div>@for (resource of unavailableResources(); track resource.id) { <span>{{ resource.title }} · {{ resource.available }} місць · {{ formatTime(resource.details.startsAt) }} <button type="button" [disabled]="busyId() === resource.id" (click)="attemptInsufficientBooking(resource)">Перевірити 409</button></span> }</div></div>
+      }
+    </section>
+
+    <section class="booking-section" id="my-bookings">
+      <div class="booking-heading"><div><p class="eyebrow"><span class="eyebrow-line"></span> ТВОЯ ПРАКТИКА</p><h2>Мої записи</h2></div><label class="customer-field"><span>Код клієнта</span><input [(ngModel)]="customerCode" (blur)="reloadBookings()" maxlength="40"></label></div>
+      @if (bookings().length === 0) { <div class="booking-empty">Тут з’являться твої записи. Обери заняття з розкладу вище.</div> }
+      @else { <div class="booking-list">@for (booking of bookings(); track booking.id) { <article class="booking-row"><div class="booking-date">{{ formatDate(booking.createdAt) }}</div><div class="booking-info"><strong>{{ resourceName(booking.resourceId) }}</strong><span>{{ bookingCategory(booking.resourceId) }}</span></div><span class="booking-status" [class.status-active]="booking.status === 'Active'">{{ booking.status === 'Active' ? 'Активний запис' : 'Скасовано' }}</span><span class="booking-price">{{ formatMoney(booking.totalMinor) }}</span><button class="cancel-button" type="button" [disabled]="busyId() === booking.id" (click)="cancel(booking)">{{ busyId() === booking.id ? '…' : booking.status === 'Active' ? 'Скасувати' : 'Перевірити повторне скасування' }}</button></article> }</div> }
+    </section>
+
+    <footer class="footer"><a class="brand" href="#home"><span class="brand-mark">f</span><span>forma<span class="brand-dot">.</span></span></a><span>Рух — це турбота про себе.</span><span>© Forma Studio</span></footer>
+  </main>
+}
