@@ -1,0 +1,39 @@
+<section class="editor-section">
+  <div class="editor-heading">
+    <div><p class="eyebrow"><span class="eyebrow-line"></span> ДЕМО РЕЖИМ РЕДАКТОРА</p><h2>Керування заняттями</h2></div>
+    <button class="cancel-button" type="button" (click)="requestBack()">Повернутися до розкладу</button>
+  </div>
+  <p class="demo-warning">Роль редактора — лише демонстрація API, а не справжня авторизація.</p>
+  @if (error()) { <div class="message message-error" role="alert">{{ error() }}</div> }
+  @if (notice()) { <div class="message message-success" role="status">{{ notice() }}</div> }
+
+  <div class="editor-grid">
+    <form class="editor-card" [formGroup]="createForm" (ngSubmit)="create()">
+      <h3>Нове заняття</h3>
+      <label>Вид тренування<select formControlName="categoryId">@for (category of categories(); track category.id) { <option [value]="category.id">{{ category.name }}</option> }</select></label>
+      <label>Назва<input formControlName="title"></label>
+      <label>Опис<textarea formControlName="description" rows="2"></textarea></label>
+      <div class="editor-fields">
+        <label>Ціна, грн<input formControlName="price" type="number" min="0" step="0.01"></label>
+        <label>Вільні місця<input formControlName="available" type="number" min="0" max="10000"></label>
+      </div>
+      <label>Початок (ISO 8601 з часовим поясом)<input formControlName="startsAt"></label>
+      <label>Тривалість, хв<input formControlName="duration" type="number" min="15" max="180"></label>
+      <div formArrayName="tags"><span>Теги (до 5)</span>@for (tag of tagControls; track $index) { <div><input [formControlName]="$index" placeholder="йога"><button type="button" (click)="removeTag($index)" [disabled]="tagControls.length <= 1">Видалити тег</button></div> }<button type="button" (click)="addTag()" [disabled]="tagControls.length >= 5">Додати тег</button></div>
+      <button class="book-button" type="submit" [disabled]="creating()">{{ creating() ? 'Зберігаємо…' : 'Створити заняття' }} <span>↗</span></button>
+    </form>
+
+    <div class="editor-card">
+      <h3>Редагування та архівування</h3>
+      <label>Заняття<select name="resourceId" [ngModel]="selected()?.id ?? ''" (ngModelChange)="selectResource($event)"><option value="">Оберіть заняття</option>@for (resource of resources(); track resource.id) { <option [value]="resource.id">{{ resource.title }} · v{{ resource.version }}{{ resource.isActive ? '' : ' · архів' }}</option> }</select></label>
+      @if (selected(); as resource) {
+        <p class="editor-detail">Версія {{ resource.version }} · {{ resource.isActive ? 'активне' : 'архівоване' }} · доступно {{ resource.available }}</p>
+        <div class="parallel-forms">
+          <app-resource-edit-form [resource]="resource" label="Форма A" (changed)="refreshSelected()" (dirtyChange)="setChildDirtyA($event)"></app-resource-edit-form>
+          <app-resource-edit-form [resource]="resource" label="Форма B" (changed)="refreshSelected()" (dirtyChange)="setChildDirtyB($event)"></app-resource-edit-form>
+        </div>
+        @if (resource.isActive) { <button class="cancel-button archive-button" type="button" (click)="archive()">Архівувати заняття</button> }
+      }
+    </div>
+  </div>
+</section>

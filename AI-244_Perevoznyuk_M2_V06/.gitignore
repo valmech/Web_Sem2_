@@ -1,0 +1,12 @@
+# Залежності та результати збірки клієнтів
+react-client/node_modules/
+react-client/dist/
+angular-client/node_modules/
+angular-client/dist/
+angular-client/.angular/
+
+# Локальні службові файли
+**/*.log
+**/.DS_Store
+**/Thumbs.db
+angular-client/.git/

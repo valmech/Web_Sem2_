@@ -1,0 +1,12 @@
+{
+  "name": "webtech-module2-starter-api",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Локальний навчальний HTTP API для React та Angular. Без готового frontend-рішення.",
+  "engines": { "node": ">=22.12.0" },
+  "scripts": {
+    "start": "node server.mjs",
+    "test": "node --test test_api.mjs"
+  }
+}
