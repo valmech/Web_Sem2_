@@ -1,0 +1,52 @@
+@model IEnumerable<WebLab3.Models.Objects>
+
+@{
+    ViewData["Title"] = "Об'єкти нерухомості";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2>Список об'єктів нерухомості</h2>
+    <a asp-action="Create" class="btn btn-primary">Додати об’єкт</a>
+</div>
+
+@if (TempData["SuccessMessage"] is string successMessage)
+{
+    <div class="alert alert-success" role="alert">@successMessage</div>
+}
+
+<table class="table table-striped table-hover">
+    <thead class="table-dark">
+        <tr>
+            <th>Адреса</th>
+            <th>Тип нерухомості</th>
+            <th>Кімнати</th>
+            <th>Площа (м²)</th>
+            <th>Поверх</th>
+            <th>Ціна</th>
+            <th>Стан</th>
+        </tr>
+    </thead>
+    <tbody>
+        @if (Model != null && Model.Any())
+        {
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>@item.Address</td>
+                    <td>@item.TypeHouse?.Name</td>
+                    <td>@item.Rooms</td>
+                    <td>@item.Area.ToString("N2")</td>
+                    <td>@item.Floor</td>
+                    <td>@item.Price.ToString("N0")</td>
+                    <td>@item.Condition</td>
+                </tr>
+            }
+        }
+        else
+        {
+            <tr>
+                <td colspan="7" class="text-center text-muted">Об’єктів нерухомості поки немає.</td>
+            </tr>
+        }
+    </tbody>
+</table>
