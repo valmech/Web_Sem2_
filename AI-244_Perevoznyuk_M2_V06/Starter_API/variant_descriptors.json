@@ -1,0 +1,601 @@
+[
+  {
+    "variant": 1,
+    "title": "Туристична агенція",
+    "categoryLabel": "Туристичний напрям",
+    "resourceLabel": "Тур на визначену дату",
+    "requestLabel": "Бронювання місць",
+    "unit": "місце в турі",
+    "categories": [
+      "Карпати",
+      "Поділля",
+      "Одещина"
+    ],
+    "dateField": "departureDate",
+    "fields": [
+      {
+        "name": "departureDate",
+        "type": "date",
+        "description": "Дата виїзду у форматі YYYY-MM-DD; обов'язкове поле."
+      },
+      {
+        "name": "durationDays",
+        "type": "integer",
+        "description": "Тривалість від 1 до 60 днів.",
+        "min": 1,
+        "max": 60
+      }
+    ],
+    "individualQuery": "Тури вибраного напряму від заданої дати включно, доступні для N осіб; сортування за ціною."
+  },
+  {
+    "variant": 2,
+    "title": "Онлайн магазин",
+    "categoryLabel": "Категорія товару",
+    "resourceLabel": "Товар",
+    "requestLabel": "Заявка на один товар",
+    "unit": "одиниця товару",
+    "categories": [
+      "Побут",
+      "Навчання",
+      "Дозвілля"
+    ],
+    "dateField": null,
+    "fields": [
+      {
+        "name": "sku",
+        "type": "string",
+        "description": "Артикул від 3 до 30 символів; унікальний у каталозі.",
+        "minLength": 3,
+        "maxLength": 30,
+        "unique": true
+      },
+      {
+        "name": "brand",
+        "type": "string",
+        "description": "Назва бренду від 1 до 60 символів.",
+        "minLength": 1,
+        "maxLength": 60
+      }
+    ],
+    "individualQuery": "Товари категорії у заданому діапазоні цін із залишком не менше N; сортування за ціною."
+  },
+  {
+    "variant": 3,
+    "title": "Кінотеатр",
+    "categoryLabel": "Кінозал",
+    "resourceLabel": "Кіносеанс",
+    "requestLabel": "Бронювання квитків",
+    "unit": "ненумероване місце",
+    "categories": [
+      "Зал Схід",
+      "Зал Центр",
+      "Зал Захід"
+    ],
+    "dateField": "startsAt",
+    "fields": [
+      {
+        "name": "startsAt",
+        "type": "datetime",
+        "description": "Дата і час початку; одна узгоджена часова зона для всього проєкту."
+      },
+      {
+        "name": "ageRating",
+        "type": "integer",
+        "description": "Одне зі значень 0, 6, 12, 16, 18.",
+        "enum": [
+          0,
+          6,
+          12,
+          16,
+          18
+        ]
+      }
+    ],
+    "individualQuery": "Сеанси вибраного залу на задану дату з місцями для N глядачів; сортування за часом."
+  },
+  {
+    "variant": 4,
+    "title": "Бібліотека",
+    "categoryLabel": "Літературний жанр",
+    "resourceLabel": "Книжкове видання",
+    "requestLabel": "Заявка на видачу примірників",
+    "unit": "примірник",
+    "categories": [
+      "Проза",
+      "Наука",
+      "Мистецтво"
+    ],
+    "dateField": null,
+    "fields": [
+      {
+        "name": "isbn",
+        "type": "string",
+        "description": "Рядок від 10 до 17 символів; перевірка контрольної суми не потрібна.",
+        "minLength": 10,
+        "maxLength": 17
+      },
+      {
+        "name": "publicationYear",
+        "type": "integer",
+        "description": "Рік від 1450 до 2100.",
+        "min": 1450,
+        "max": 2100
+      }
+    ],
+    "individualQuery": "Видання жанру з фрагментом назви та доступністю не менше N примірників; сортування за назвою."
+  },
+  {
+    "variant": 5,
+    "title": "Освітній центр",
+    "categoryLabel": "Навчальний напрям",
+    "resourceLabel": "Набір на курс",
+    "requestLabel": "Заявка на навчання",
+    "unit": "місце слухача",
+    "categories": [
+      "Програмування",
+      "Дизайн",
+      "Мови"
+    ],
+    "dateField": "startDate",
+    "fields": [
+      {
+        "name": "startDate",
+        "type": "date",
+        "description": "Дата початку набору у форматі YYYY-MM-DD."
+      },
+      {
+        "name": "durationHours",
+        "type": "integer",
+        "description": "Тривалість від 1 до 300 годин.",
+        "min": 1,
+        "max": 300
+      }
+    ],
+    "individualQuery": "Набори напряму від заданої дати включно, де є місця для N слухачів; сортування за датою початку."
+  },
+  {
+    "variant": 6,
+    "title": "Фітнес студія",
+    "categoryLabel": "Вид тренування",
+    "resourceLabel": "Тренувальне заняття",
+    "requestLabel": "Запис на заняття",
+    "unit": "місце учасника",
+    "categories": [
+      "Силові заняття",
+      "Йога",
+      "Рухливість"
+    ],
+    "dateField": "startsAt",
+    "fields": [
+      {
+        "name": "startsAt",
+        "type": "datetime",
+        "description": "Дата і час початку заняття в узгодженій часовій зоні."
+      },
+      {
+        "name": "durationMinutes",
+        "type": "integer",
+        "description": "Тривалість від 15 до 180 хвилин.",
+        "min": 15,
+        "max": 180
+      }
+    ],
+    "individualQuery": "Заняття вибраного виду на дату з доступністю для N осіб; сортування за часом."
+  },
+  {
+    "variant": 7,
+    "title": "Музей",
+    "categoryLabel": "Виставка",
+    "resourceLabel": "Сеанс відвідування",
+    "requestLabel": "Бронювання відвідування",
+    "unit": "місце відвідувача",
+    "categories": [
+      "Історія міста",
+      "Мистецтво",
+      "Наука"
+    ],
+    "dateField": "startsAt",
+    "fields": [
+      {
+        "name": "startsAt",
+        "type": "datetime",
+        "description": "Дата і час початку сеансу в узгодженій часовій зоні."
+      },
+      {
+        "name": "durationMinutes",
+        "type": "integer",
+        "description": "Тривалість від 15 до 240 хвилин.",
+        "min": 15,
+        "max": 240
+      }
+    ],
+    "individualQuery": "Сеанси виставки у діапазоні дат із достатньою місткістю для N осіб; сортування за часом."
+  },
+  {
+    "variant": 8,
+    "title": "Конференц центр",
+    "categoryLabel": "Конференція",
+    "resourceLabel": "Майстер клас конференції",
+    "requestLabel": "Реєстрація учасників",
+    "unit": "місце учасника",
+    "categories": [
+      "Web Forum",
+      "Design Forum",
+      "Data Forum"
+    ],
+    "dateField": "startsAt",
+    "fields": [
+      {
+        "name": "startsAt",
+        "type": "datetime",
+        "description": "Дата і час початку в узгодженій часовій зоні."
+      },
+      {
+        "name": "speakerName",
+        "type": "string",
+        "description": "Ім'я вигаданого доповідача від 2 до 80 символів.",
+        "minLength": 2,
+        "maxLength": 80
+      }
+    ],
+    "individualQuery": "Майстер-класи конференції від заданого UTC-дня включно, доступні для N учасників; сортування за ціною."
+  },
+  {
+    "variant": 9,
+    "title": "Автобусні перевезення",
+    "categoryLabel": "Маршрут",
+    "resourceLabel": "Автобусний рейс",
+    "requestLabel": "Бронювання місць",
+    "unit": "ненумероване місце",
+    "categories": [
+      "Одеса — Київ",
+      "Київ — Львів",
+      "Львів — Ужгород"
+    ],
+    "dateField": "departsAt",
+    "fields": [
+      {
+        "name": "departsAt",
+        "type": "datetime",
+        "description": "Дата і час відправлення в узгодженій часовій зоні."
+      },
+      {
+        "name": "busCode",
+        "type": "string",
+        "description": "Умовний код автобуса від 2 до 20 символів.",
+        "minLength": 2,
+        "maxLength": 20
+      }
+    ],
+    "individualQuery": "Рейси маршруту на задану дату з місцями для N пасажирів; сортування за часом відправлення."
+  },
+  {
+    "variant": 10,
+    "title": "Готельні пропозиції",
+    "categoryLabel": "Тип номера",
+    "resourceLabel": "Пропозиція номерів на одну дату",
+    "requestLabel": "Бронювання номерів",
+    "unit": "номер на одну дату",
+    "categories": [
+      "Стандарт",
+      "Сімейний",
+      "Студія"
+    ],
+    "dateField": "stayDate",
+    "fields": [
+      {
+        "name": "stayDate",
+        "type": "date",
+        "description": "Одна дата проживання у форматі YYYY-MM-DD."
+      },
+      {
+        "name": "maxGuestsPerRoom",
+        "type": "integer",
+        "description": "Місткість одного номера від 1 до 6 осіб.",
+        "min": 1,
+        "max": 6
+      }
+    ],
+    "individualQuery": "Пропозиції типу номера на задану дату із залишком не менше N номерів; сортування за ціною."
+  },
+  {
+    "variant": 11,
+    "title": "Прокат спорядження",
+    "categoryLabel": "Вид спорядження",
+    "resourceLabel": "Партія спорядження на одну дату",
+    "requestLabel": "Заявка на прокат",
+    "unit": "одиниця спорядження",
+    "categories": [
+      "Туристичне",
+      "Велосипедне",
+      "Зимове"
+    ],
+    "dateField": "rentalDate",
+    "fields": [
+      {
+        "name": "rentalDate",
+        "type": "date",
+        "description": "Одна дата прокату у форматі YYYY-MM-DD."
+      },
+      {
+        "name": "brand",
+        "type": "string",
+        "description": "Назва бренду від 1 до 60 символів.",
+        "minLength": 1,
+        "maxLength": 60
+      }
+    ],
+    "individualQuery": "Партії виду спорядження на дату з залишком не менше N одиниць; сортування за ціною."
+  },
+  {
+    "variant": 12,
+    "title": "Коворкінг",
+    "categoryLabel": "Робоча зона",
+    "resourceLabel": "Часовий слот зони",
+    "requestLabel": "Бронювання робочих місць",
+    "unit": "робоче місце у слоті",
+    "categories": [
+      "Тиха зона",
+      "Командна зона",
+      "Зона зустрічей"
+    ],
+    "dateField": "startsAt",
+    "fields": [
+      {
+        "name": "startsAt",
+        "type": "datetime",
+        "description": "Початок заздалегідь визначеного слота в узгодженій часовій зоні."
+      },
+      {
+        "name": "durationHours",
+        "type": "integer",
+        "description": "Тривалість від 1 до 12 годин.",
+        "min": 1,
+        "max": 12
+      }
+    ],
+    "individualQuery": "Слоти зони на задану дату з місцями для N осіб; сортування за часом початку."
+  },
+  {
+    "variant": 13,
+    "title": "Театр",
+    "categoryLabel": "Сцена",
+    "resourceLabel": "Вистава на визначений час",
+    "requestLabel": "Бронювання квитків",
+    "unit": "ненумероване місце",
+    "categories": [
+      "Велика сцена",
+      "Камерна сцена",
+      "Експериментальна сцена"
+    ],
+    "dateField": "startsAt",
+    "fields": [
+      {
+        "name": "startsAt",
+        "type": "datetime",
+        "description": "Дата і час початку вистави в узгодженій часовій зоні."
+      },
+      {
+        "name": "durationMinutes",
+        "type": "integer",
+        "description": "Тривалість від 30 до 240 хвилин.",
+        "min": 30,
+        "max": 240
+      }
+    ],
+    "individualQuery": "Вистави сцени у діапазоні дат із місцями для N глядачів; сортування за часом."
+  },
+  {
+    "variant": 14,
+    "title": "Кулінарна школа",
+    "categoryLabel": "Кухня світу",
+    "resourceLabel": "Кулінарне заняття",
+    "requestLabel": "Бронювання заняття",
+    "unit": "місце учасника",
+    "categories": [
+      "Українська кухня",
+      "Італійська кухня",
+      "Азійська кухня"
+    ],
+    "dateField": "startsAt",
+    "fields": [
+      {
+        "name": "startsAt",
+        "type": "datetime",
+        "description": "Дата і час початку заняття в узгодженій часовій зоні."
+      },
+      {
+        "name": "durationMinutes",
+        "type": "integer",
+        "description": "Тривалість від 30 до 240 хвилин.",
+        "min": 30,
+        "max": 240
+      }
+    ],
+    "individualQuery": "Заняття кухні світу від заданого UTC-дня включно з ціною до заданої межі й місцями для N осіб; сортування за ціною."
+  },
+  {
+    "variant": 15,
+    "title": "Ресторанні обіди",
+    "categoryLabel": "Категорія страви",
+    "resourceLabel": "Страва дня",
+    "requestLabel": "Заявка на порції",
+    "unit": "порція",
+    "categories": [
+      "Основні страви",
+      "Салати",
+      "Десерти"
+    ],
+    "dateField": "serviceDate",
+    "fields": [
+      {
+        "name": "serviceDate",
+        "type": "date",
+        "description": "Дата пропозиції у форматі YYYY-MM-DD."
+      },
+      {
+        "name": "calories",
+        "type": "integer",
+        "description": "Умовна калорійність від 0 до 3000 ккал на порцію.",
+        "min": 0,
+        "max": 3000
+      }
+    ],
+    "individualQuery": "Страви категорії на дату із запасом не менше N порцій; сортування за ціною."
+  },
+  {
+    "variant": 16,
+    "title": "Квіткова крамниця",
+    "categoryLabel": "Категорія букета",
+    "resourceLabel": "Готовий букет",
+    "requestLabel": "Заявка на букети",
+    "unit": "готовий букет",
+    "categories": [
+      "Класичні букети",
+      "Сезонні букети",
+      "Подарункові букети"
+    ],
+    "dateField": null,
+    "fields": [
+      {
+        "name": "color",
+        "type": "string",
+        "description": "Основний колір від 2 до 30 символів.",
+        "minLength": 2,
+        "maxLength": 30
+      },
+      {
+        "name": "stemCount",
+        "type": "integer",
+        "description": "Кількість квітів у букеті від 1 до 101.",
+        "min": 1,
+        "max": 101
+      }
+    ],
+    "individualQuery": "Букети категорії заданого кольору із залишком не менше N; сортування за ціною."
+  },
+  {
+    "variant": 17,
+    "title": "Зоомагазин",
+    "categoryLabel": "Категорія тварин",
+    "resourceLabel": "Товар для тварин",
+    "requestLabel": "Заявка на товар",
+    "unit": "упаковка товару",
+    "categories": [
+      "Коти",
+      "Собаки",
+      "Птахи"
+    ],
+    "dateField": null,
+    "fields": [
+      {
+        "name": "brand",
+        "type": "string",
+        "description": "Назва бренду від 1 до 60 символів.",
+        "minLength": 1,
+        "maxLength": 60
+      },
+      {
+        "name": "weightGrams",
+        "type": "integer",
+        "description": "Маса упаковки від 1 до 25000 грамів.",
+        "min": 1,
+        "max": 25000
+      }
+    ],
+    "individualQuery": "Товари для категорії тварин заданого бренду з достатнім залишком; сортування за ціною."
+  },
+  {
+    "variant": 18,
+    "title": "Магазин електроніки",
+    "categoryLabel": "Категорія пристрою",
+    "resourceLabel": "Пристрій",
+    "requestLabel": "Заявка на пристрої",
+    "unit": "пристрій",
+    "categories": [
+      "Ноутбуки",
+      "Аксесуари",
+      "Аудіо"
+    ],
+    "dateField": null,
+    "fields": [
+      {
+        "name": "brand",
+        "type": "string",
+        "description": "Назва виробника від 1 до 60 символів.",
+        "minLength": 1,
+        "maxLength": 60
+      },
+      {
+        "name": "model",
+        "type": "string",
+        "description": "Назва моделі від 1 до 60 символів.",
+        "minLength": 1,
+        "maxLength": 60
+      }
+    ],
+    "individualQuery": "Пристрої категорії з фрагментом назви моделі, ціною до межі та залишком не менше N; сортування за ціною."
+  },
+  {
+    "variant": 19,
+    "title": "Майстерня творчості",
+    "categoryLabel": "Вид творчості",
+    "resourceLabel": "Творче заняття",
+    "requestLabel": "Бронювання заняття",
+    "unit": "місце учасника",
+    "categories": [
+      "Кераміка",
+      "Малювання",
+      "Текстиль"
+    ],
+    "dateField": "startsAt",
+    "fields": [
+      {
+        "name": "startsAt",
+        "type": "datetime",
+        "description": "Дата і час початку в узгодженій часовій зоні."
+      },
+      {
+        "name": "difficulty",
+        "type": "enum",
+        "description": "Одне зі значень Beginner, Intermediate, Advanced; підписи в інтерфейсі українською.",
+        "enum": [
+          "Beginner",
+          "Intermediate",
+          "Advanced"
+        ]
+      }
+    ],
+    "individualQuery": "Заняття виду творчості та рівня складності у діапазоні дат із місцями для N осіб; сортування за часом."
+  },
+  {
+    "variant": 20,
+    "title": "Спортивні події",
+    "categoryLabel": "Вид спорту",
+    "resourceLabel": "Спортивна подія",
+    "requestLabel": "Реєстрація учасників",
+    "unit": "місце учасника",
+    "categories": [
+      "Біг",
+      "Плавання",
+      "Велоспорт"
+    ],
+    "dateField": "startsAt",
+    "fields": [
+      {
+        "name": "startsAt",
+        "type": "datetime",
+        "description": "Дата і час початку події в узгодженій часовій зоні."
+      },
+      {
+        "name": "city",
+        "type": "string",
+        "description": "Назва міста від 2 до 80 символів.",
+        "minLength": 2,
+        "maxLength": 80
+      }
+    ],
+    "individualQuery": "Події виду спорту в заданому місті від заданого UTC-дня включно з місцями для N учасників; сортування за часом."
+  }
+]
